@@ -20,7 +20,7 @@ Similarly, if running the Universal Editor App on local dev environment, add `au
 
 ## Adventure authors
 
-The adventure detail page renders the `authors` multi-value fragment reference field of the Adventure Content Fragment Model (referencing Author fragments) and makes it editable in the Universal Editor (add/remove/reorder authors, edit author names and profile pictures in place).
+The adventure detail page renders the `authors` multi-value fragment reference field of the Adventure Content Fragment Model (referencing Author fragments) and makes it editable in the Universal Editor (add/remove/reorder authors, edit author names and profile pictures in place). Existing authors are linked through the **Authors** field in the properties panel; the **+** on the Authors container offers an **Author** component (`public/static/component-definition.json`, filter `authors`) that creates a new Author Content Fragment in `/content/dam/wknd-shared/en/contributors` and adds it to the adventure.
 
 The `wknd-shared/adventure-by-slug` persisted query must select the authors, e.g.:
 

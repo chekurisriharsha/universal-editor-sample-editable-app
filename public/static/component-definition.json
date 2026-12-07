@@ -108,6 +108,30 @@
           }
         }
       ]
+    },
+    {
+      "title": "Content Fragments",
+      "id": "content-fragments",
+      "components": [
+        {
+          "title": "Author",
+          "id": "author",
+          "plugins": {
+            "aem": {
+              "cf": {
+                "name": "author",
+                "cfModel": "/conf/wknd-shared/settings/dam/cfm/models/author",
+                "cfFolder": "/content/dam/wknd-shared/en/contributors",
+                "title": "New Author",
+                "template": {
+                  "firstName": "New",
+                  "lastName": "Author"
+                }
+              }
+            }
+          }
+        }
+      ]
     }
   ]
 }

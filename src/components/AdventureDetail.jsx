@@ -142,7 +142,7 @@ function Authors({ authors = [] }) {
 				data-aue-prop="authors"
 				data-aue-type="container"
 				data-aue-label="Authors"
-				data-aue-filter="cf"
+				data-aue-filter="authors"
 			>
 				{items.map((author) => (
 					<AuthorItem key={author._path} {...author} />

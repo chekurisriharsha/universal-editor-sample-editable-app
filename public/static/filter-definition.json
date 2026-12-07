@@ -10,5 +10,11 @@
     "components": [
       "accordion-item"
     ]
+  },
+  {
+    "id": "authors",
+    "components": [
+      "author"
+    ]
   }
 ]
