@@ -18,6 +18,71 @@ Similarly, if running the Universal Editor App on local dev environment, add `au
 
 [https://localhost:3000?authorHost=https://localhost:8443&service=https://localhost:8443/universal-editor](https://localhost:3000?authorHost=https://localhost:8443&service=https://localhost:8443/universal-editor)
 
+## Adventure authors
+
+The adventure detail page renders the `authors` multi-value fragment reference field of the Adventure Content Fragment Model (referencing Author fragments) and makes it editable in the Universal Editor (add/remove/reorder authors, edit author names and profile pictures in place).
+
+The `wknd-shared/adventure-by-slug` persisted query must select the authors, e.g.:
+
+```graphql
+query ($slug: String!) {
+  adventureList(filter: {slug: {_expressions: [{value: $slug}]}}) {
+    items {
+      _path
+      title
+      slug
+      activity
+      adventureType
+      price
+      tripLength
+      groupSize
+      difficulty
+      primaryImage {
+        ... on ImageRef {
+          _path
+          _dynamicUrl
+        }
+      }
+      description {
+        json
+        plaintext
+        html
+      }
+      itinerary {
+        json
+        plaintext
+        html
+      }
+      authors {
+        _path
+        firstName
+        lastName
+        occupations
+        profilePicture {
+          ... on ImageRef {
+            _path
+            _dynamicUrl
+          }
+        }
+      }
+    }
+    _references {
+      ... on ImageRef {
+        _path
+        __typename
+      }
+      ... on AdventureModel {
+        _path
+        slug
+        title
+        price
+        __typename
+      }
+    }
+  }
+}
+```
+
 ## Run locally 
 
 - AEM 6.5 or AEMCS instance
