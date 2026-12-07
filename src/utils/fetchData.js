@@ -1,8 +1,10 @@
 import { getSearchParamsForHashRouting } from "./commons";
 
 export const fetchData = async (path) => {
-    const url = `${getAuthorHost()}/${path.split(":/")[1]}.infinity.json`;
-    const data = await fetch(url, {headers: {"X-Aem-Affinity-Type": "api"}, credentials: "include"});
+    const url = `${getContentHost()}/${path.split(":/")[1]}.infinity.json`;
+    const data = await fetch(url, isPublishMode()
+        ? {}
+        : {headers: {"X-Aem-Affinity-Type": "api"}, credentials: "include"});
     const json = await data.json();
     return json;
 };
@@ -15,6 +17,28 @@ export const getAuthorHost = () => {
     }
 }
 
+
+/**
+ * Publish mode is enabled with the `mode=publish` query parameter.
+ */
+export const isPublishMode = () => getSearchParamsForHashRouting().get("mode") === "publish";
+
+/**
+ * Host to read content from: the publish host in publish mode (`publishHost`
+ * parameter, defaulting to the author host with `author-` replaced by `publish-`),
+ * otherwise the author host.
+ */
+export const getContentHost = () => {
+    if (!isPublishMode()) {
+        return getAuthorHost();
+    }
+    const searchParams = getSearchParamsForHashRouting();
+    if (searchParams.has("publishHost")) {
+        return searchParams.get("publishHost");
+    }
+    return getAuthorHost().replace("//author-", "//publish-");
+}
+
 export const getImageURL = (obj) => {
     if (obj === null || obj === undefined) {
         return undefined;
@@ -24,7 +48,11 @@ export const getImageURL = (obj) => {
         if (obj.startsWith("https://")) {
             return obj;
         }
-        return `${getAuthorHost()}${obj}`;
+        return `${getContentHost()}${obj}`;
+    }
+
+	if (isPublishMode() && obj._publishUrl !== undefined) {
+        return obj._publishUrl;
     }
 
 	if (obj._authorUrl !== undefined) {
@@ -36,7 +64,7 @@ export const getImageURL = (obj) => {
     }
 
     if (obj._path !== undefined) {
-        return `${getAuthorHost()}${obj._path}`;
+        return `${getContentHost()}${obj._path}`;
     }       
     
     return undefined;

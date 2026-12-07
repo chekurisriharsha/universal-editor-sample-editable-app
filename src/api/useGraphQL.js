@@ -6,7 +6,7 @@ accordance with the terms of the Adobe license agreement accompanying
 it.
 */
 import {useState, useEffect} from 'react';
-import {getAuthorHost} from "../utils/fetchData";
+import {getContentHost, isPublishMode} from "../utils/fetchData";
 import {AEMHeadless} from '@adobe/aem-headless-client-js';
 
 
@@ -20,12 +20,12 @@ function useGraphQL(path) {
 	useEffect(() => {
 		function makeRequest() {
 			const sdk = new AEMHeadless({
-				serviceURL: getAuthorHost(),
+				serviceURL: getContentHost(),
 				endpoint: "/content/graphql/global/endpoint.json",
 			});
 			const request = sdk.runPersistedQuery.bind(sdk);
 
-			request(path, {}, {credentials: "include"})
+			request(path, {}, isPublishMode() ? {} : {credentials: "include"})
 				.then(({data, errors}) => {
 					//If there are errors in the response set the error message
 					if (errors) {
