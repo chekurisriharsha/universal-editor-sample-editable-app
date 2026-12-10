@@ -1,18 +1,28 @@
 # Adobe Universal Editor Sample App
 
 ## Using the Sample App
-The Sample App is hosted at https://ue-remote-app.adobe.net.
-Per Default the content is retrieved and written back to the Adobe Experience Manager as a Cloud Service ( Production ) Demo Environment:
+The Sample App is hosted at https://ue-sample-app.netlify.app/.
+By default, content is retrieved from and written back to the Adobe Experience Manager as a Cloud Service Author demo environment.
 
 The default settings from [.env](.env) can be overwritten using Query parameters:
-* `authorHost`: host to retrieve data from and update content to; default=https://author-p7452-e12433.adobeaemcloud.com
-* `service`: Universal Editor Service endpoint; default Universal Editor default
+* `mode`: set to `publish` to retrieve content from AEM Publish; otherwise, the app uses AEM Author.
+* `authorHost`: host to retrieve data from and update content to in author mode; default=https://author-p169502-e1812163.adobeaemcloud.com
+* `publishHost`: host to retrieve content from when `mode=publish`; defaults to `authorHost` with `author-` replaced by `publish-`.
+* `service`: optional Universal Editor Service endpoint override, e.g. `https://universal-editor-service-or2.adobe.io`; omit it to use the Universal Editor default.
 * `protocol`: protocol to use with backend, can be `aem`, `aem65`, `aemcsLegacy`; default: `aem`
 * `cors`: defining which cors.js - connection between Universal Editor and application shall be used. Can be `stage` or empty; default `null/empty`. `stage` will use the cors library hosted on stage, else it will use the production version
 
-To retrieve content from another environment add `authorHost` as query parameters, e.g.
+To view the live app in publish mode:
 
-[https://ue-remote-app.adobe.net?authorHost=https://author-p7452-e12433.adobeaemcloud.com](https://ue-remote-app.adobe.net?authorHost=https://author-p7452-e12433.adobeaemcloud.com)
+[https://ue-sample-app.netlify.app/?mode=publish](https://ue-sample-app.netlify.app/?mode=publish)
+
+To use a custom Universal Editor Service in the default author mode:
+
+[https://ue-sample-app.netlify.app/?service=https://universal-editor-service-or2.adobe.io](https://ue-sample-app.netlify.app/?service=https://universal-editor-service-or2.adobe.io)
+
+To retrieve content from another environment, add `authorHost` as a query parameter, e.g.
+
+[https://ue-sample-app.netlify.app/?authorHost=https://author-p169502-e1812163.adobeaemcloud.com](https://ue-sample-app.netlify.app/?authorHost=https://author-p169502-e1812163.adobeaemcloud.com)
 
 Similarly, if running the Universal Editor App on local dev environment, add `authorHost` as query parameters like this:
 
